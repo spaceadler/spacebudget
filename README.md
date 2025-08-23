@@ -75,7 +75,7 @@ Think of buckets like budget categories. Examples:
 You can:
 - Create buckets
 - Rename buckets
-- Delete them (with warning if balance > 0)
+- Delete them
 - Move money between buckets
 
 ---
@@ -84,7 +84,7 @@ You can:
 
 Two main types:
 - `income`: Adds funds to a bucket
-- `expense`: Deducts funds from a bucket (even if it goes negative — you'll get a warning)
+- `expense`: Deducts funds from a bucket
 
 Also supports a `log` type, which adds non-financial entries with purpose + note.
 
@@ -112,7 +112,7 @@ No dependencies. Just run it.
 ---
 
 Made by **@spaceadler**  
-Clean, simple, local budget tracking. Zero bloat, zero sync, total control.
+Clean, simple, local. Zero bloat, zero sync, total control.
 
 ---
 
