@@ -33,7 +33,7 @@ cracked-budget is a **feature-complete** command-line app for tracking income, e
 
 1. Clone the repo:
    ```bash
-   git clone https://github.com/cracked-21/cracked-budget.git
+   git clone https://github.com/spaceadler/cracked-budget.git
    cd cracked-budget
    ```
 
