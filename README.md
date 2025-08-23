@@ -111,7 +111,7 @@ No dependencies. Just run it.
 
 ---
 
-Made by **@cracked-21**  
+Made by **@spaceadler**  
 Clean, simple, local budget tracking. Zero bloat, zero sync, total control.
 
 ---
