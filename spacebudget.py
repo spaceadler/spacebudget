@@ -104,7 +104,7 @@ def tx_logger(data):
         print("\n--- Budget Tracker Menu ---\n")
         print("| 1.| Add transaction/log\n| 2.| View all transactions\n| 3.| Manage buckets\n| 4.| Update transaction timestamp\n| 5.| Help\n| 6.| Quit\n")
         try:
-            main_question = float(input("Select an option: "))
+            main_question = int(input("Select an option: "))
 
             if main_question == 1:
                 # 1 would add ask if it's an income or an expense tx
@@ -530,17 +530,18 @@ def tx_logger(data):
                 help_what_exactly = int(input("\nWhat do you want help with?\n1. Adding a transaction/log\n2. Viewing all transactions\n3. Managing Buckets\n4. Updating transaction timestamps"))
                 
                 if help_what_exactly != 1 or 2 or 3 or 4 or 5 or 6:
-                    print("\nInvalid input; must be an integer between 1 and 5.\n")
+                    print("\nInvalid input; must be an integer between 1 and 4.\n")
                     continue
 
                 if help_what_exactly == 1:
-                    print("The purpose of this option is to allow the user to log down logs or transactions")
-                    print("with buckets, a written down purpose and timestamps to further specify it.")
-                    print("Optional functionality includes notes and a warning when an amount spent is higher than what's in all buckets.")
+                    print("This option allows you to log down logs or transactions with buckets,")
+                    print("written down purposes, and timestamps to further specify them.")
+                    print("Optional functionality includes notes and a warning")
+                    print("when an amount spent is higher than what's in all buckets.")
                     continue
 
                 elif help_what_exactly == 2:
-                    print("The purpose of this option is to print all saved transactions.")
+                    print("This option prints all saved transactions.")
                     continue
 
                 elif help_what_exactly == 3:
@@ -564,7 +565,7 @@ def tx_logger(data):
                 sys.exit(0)
 
             else: 
-                print("\nInvalid input; must be between 1 and 6.\n")
+                print("\nInvalid input; must be between 1 and 4.\n")
                 continue
 
         except ValueError:
