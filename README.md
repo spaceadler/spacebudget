@@ -1,17 +1,20 @@
-# 💸 cracked-budget CLI Tracker
+# 💸 spacebudget CLI Tracker
 
 ```
-  /$$$$$$  /$$$$$$$   /$$$$$$   /$$$$$$  /$$   /$$ /$$$$$$$$ /$$$$$$$          /$$$$$$$  /$$   /$$ /$$$$$$$   /$$$$$$  /$$$$$$$$ /$$$$$$$$
- /$$__  $$| $$__  $$ /$$__  $$ /$$__  $$| $$  /$$/| $$_____/| $$__  $$        | $$__  $$| $$  | $$| $$__  $$ /$$__  $$| $$_____/|__  $$__/
-| $$  \__/| $$  \ $$| $$  \ $$| $$  \__/| $$ /$$/ | $$      | $$  \ $$        | $$  \ $$| $$  | $$| $$  \ $$| $$  \__/| $$         | $$   
-| $$      | $$$$$$$/| $$$$$$$$| $$      | $$$$$/  | $$$$$   | $$  | $$ /$$$$$$| $$$$$$$ | $$  | $$| $$  | $$| $$ /$$$$| $$$$$      | $$   
-| $$      | $$__  $$| $$__  $$| $$      | $$  $$  | $$__/   | $$  | $$|______/| $$__  $$| $$  | $$| $$  | $$| $$|_  $$| $$__/      | $$   
-| $$    $$| $$  \ $$| $$  | $$| $$    $$| $$\  $$ | $$      | $$  | $$        | $$  \ $$| $$  | $$| $$  | $$| $$  \ $$| $$         | $$   
-|  $$$$$$/| $$  | $$| $$  | $$|  $$$$$$/| $$ \  $$| $$$$$$$$| $$$$$$$/        | $$$$$$$/|  $$$$$$/| $$$$$$$/|  $$$$$$/| $$$$$$$$   | $$   
- \______/ |__/  |__/|__/  |__/ \______/ |__/  \__/|________/|_______/         |_______/  \______/ |_______/  \______/ |________/   |__/                                                  
+                                                   /$$                       /$$                       /$$    
+                                                  | $$                      | $$                      | $$    
+  /$$$$$$$  /$$$$$$   /$$$$$$   /$$$$$$$  /$$$$$$ | $$$$$$$  /$$   /$$  /$$$$$$$  /$$$$$$   /$$$$$$  /$$$$$$  
+ /$$_____/ /$$__  $$ |____  $$ /$$_____/ /$$__  $$| $$__  $$| $$  | $$ /$$__  $$ /$$__  $$ /$$__  $$|_  $$_/  
+|  $$$$$$ | $$  \ $$  /$$$$$$$| $$      | $$$$$$$$| $$  \ $$| $$  | $$| $$  | $$| $$  \ $$| $$$$$$$$  | $$    
+ \____  $$| $$  | $$ /$$__  $$| $$      | $$_____/| $$  | $$| $$  | $$| $$  | $$| $$  | $$| $$_____/  | $$ /$$
+ /$$$$$$$/| $$$$$$$/|  $$$$$$$|  $$$$$$$|  $$$$$$$| $$$$$$$/|  $$$$$$/|  $$$$$$$|  $$$$$$$|  $$$$$$$  |  $$$$/
+|_______/ | $$____/  \_______/ \_______/ \_______/|_______/  \______/  \_______/ \____  $$ \_______/   \___/  
+          | $$                                                                   /$$  \ $$                    
+          | $$                                                                  |  $$$$$$/                    
+          |__/                                                                   \______/                        
 ```
 
-cracked-budget is a **feature-complete** command-line app for tracking income, expenses, and logs using labeled buckets. Built to be simple, functional, and fast — with no unnecessary bloat.
+spacebudget is a **feature-complete** command-line app for tracking income, expenses, and logs using labeled buckets. Built to be simple, functional, and fast — with no unnecessary bloat.
 
 ---
 
@@ -24,7 +27,7 @@ cracked-budget is a **feature-complete** command-line app for tracking income, e
 - 🔁 Move funds between buckets
 - 🧾 View all transaction history
 - 🕒 Modify transaction timestamps
-- 💾 Autosaves to `cracked-budget.json`
+- 💾 Autosaves to `spacebudget.json`
 - 🔢 Float support with smart formatting
 
 ---
@@ -33,16 +36,16 @@ cracked-budget is a **feature-complete** command-line app for tracking income, e
 
 1. Clone the repo:
    ```bash
-   git clone https://github.com/spaceadler/cracked-budget.git
-   cd cracked-budget
+   git clone https://github.com/spaceadler/spacebudget.git
+   cd spacebudget
    ```
 
 2. Run it:
    ```bash
-   python cracked-budget.py
+   python spacebudget.py
    ```
 
-3. Your data will be saved in `cracked-budget.json`.
+3. Your data will be saved in `spacebudget.json`.
 
 ---
 
@@ -96,8 +99,8 @@ Each transaction is timestamped (`YYYY-MM-DD` format), and editable.
 
 ```bash
 .
-├── cracked-budget.py       # Main Python script
-└── README.md               # You're here
+├── spacebudget.py       # Main Python script
+└── README.md            # You're here
 ```
 
 ---
