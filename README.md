@@ -14,7 +14,7 @@
           |__/                                                                   \______/                        
 ```
 
-spacebudget is a **feature-complete** command-line app for tracking income, expenses, and logs using labeled buckets. Built to be simple, functional, and fast — with no unnecessary bloat.
+spacebudget is a feature complete CLI application designed for tracking income and expenses with logs and labeled buckets. Built to be simple, functional, and fast. This serves as my first "end to end" programming project.
 
 ## Features
 
@@ -41,7 +41,7 @@ spacebudget is a **feature-complete** command-line app for tracking income, expe
    python spacebudget.py
    ```
 
-3. Your data will be saved in `spacebudget.json`.
+3. Your data will be saved in a new folder called `spacebudget.json`.
 
 ## How to Use
 
@@ -60,7 +60,7 @@ Upon launch, you'll be asked if you'd like to load an existing file or create a 
 
 ## Buckets
 
-Think of buckets like budget categories. Examples:
+Think of buckets like specific categories. Examples you can make include:
 
 - `Rent`
 - `Groceries`
@@ -68,10 +68,10 @@ Think of buckets like budget categories. Examples:
 - `Emergency`
 
 You can:
-- Create buckets
-- Rename buckets
-- Delete them
-- Move money between buckets
+* Create buckets
+* Rename buckets
+* Delete them
+* Move money between buckets
 
 ## Transactions
 
@@ -81,17 +81,7 @@ Two main types:
 
 Also supports a `log` type, which adds non-financial entries with purpose + note.
 
-Each transaction is timestamped (`YYYY-MM-DD` format), and editable.
-
-
-
-## File Structure
-
-```bash
-.
-├── spacebudget.py       # Main Python script
-└── README.md            # You're here
-```
+Each transaction has an editable timestamp with a `YYYY-MM-DD` format.
 
 ---
 
