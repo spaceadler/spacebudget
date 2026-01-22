@@ -16,23 +16,19 @@
 
 spacebudget is a **feature-complete** command-line app for tracking income, expenses, and logs using labeled buckets. Built to be simple, functional, and fast — with no unnecessary bloat.
 
----
+## Features
 
-## 📦 Features
+- Add, rename, delete financial buckets
+- Log income and expense transactions
+- Add logs (non-financial notes)
+- View current bucket balances
+- Move funds between buckets
+- View all transaction history
+- Modify transaction timestamps
+- Autosaves to `spacebudget.json`
+- Float support with smart formatting
 
-- ✅ Add, rename, delete financial buckets
-- 💰 Log income and expense transactions
-- 📝 Add logs (non-financial notes)
-- 📊 View current bucket balances
-- 🔁 Move funds between buckets
-- 🧾 View all transaction history
-- 🕒 Modify transaction timestamps
-- 💾 Autosaves to `spacebudget.json`
-- 🔢 Float support with smart formatting
-
----
-
-## 🛠️ Setup
+## Setup
 
 1. Clone the repo:
    ```bash
@@ -47,13 +43,11 @@ spacebudget is a **feature-complete** command-line app for tracking income, expe
 
 3. Your data will be saved in `spacebudget.json`.
 
----
-
-## 🎮 How to Use
+## How to Use
 
 Upon launch, you'll be asked if you'd like to load an existing file or create a new one.
 
-### 🔹 Main Menu
+### Main Menu
 
 | Option | Description                      |
 |--------|----------------------------------|
@@ -64,9 +58,7 @@ Upon launch, you'll be asked if you'd like to load an existing file or create a 
 | 5      | Help                             |
 | 6      | Quit the app                     |
 
----
-
-## 🪣 Buckets
+## Buckets
 
 Think of buckets like budget categories. Examples:
 
@@ -81,9 +73,7 @@ You can:
 - Delete them
 - Move money between buckets
 
----
-
-## 🧾 Transactions
+## Transactions
 
 Two main types:
 - `income`: Adds funds to a bucket
@@ -93,9 +83,9 @@ Also supports a `log` type, which adds non-financial entries with purpose + note
 
 Each transaction is timestamped (`YYYY-MM-DD` format), and editable.
 
----
 
-## 📁 File Structure
+
+## File Structure
 
 ```bash
 .
@@ -105,20 +95,4 @@ Each transaction is timestamped (`YYYY-MM-DD` format), and editable.
 
 ---
 
-## 🧱 Built With
-
-- Python 3.x
-- Standard Library (`json`, `datetime`, `sys`)
-
-No dependencies. Just run it.
-
----
-
-Made by **@spaceadler**  
-Clean, simple, local. Zero bloat, zero sync, total control.
-
----
-
-## 📄 License
-
-MIT License — Do whatever you want to with my code. Anything you do is *your* responsibility.
+*made with logic, coffee, and sleepless nights*
