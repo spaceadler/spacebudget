@@ -95,4 +95,4 @@ Each transaction is timestamped (`YYYY-MM-DD` format), and editable.
 
 ---
 
-*made with logic, coffee, and sleepless nights*
+*powered by logic, coffee, and sleepless nights*
