@@ -85,4 +85,4 @@ Each transaction has an editable timestamp with a `YYYY-MM-DD` format.
 
 ---
 
-*powered by logic, coffee, and sleepless nights*
+*powered by logic, coffee, and many sleepless nights*
