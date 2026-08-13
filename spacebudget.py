@@ -13,13 +13,13 @@ def load_or_create():
     }
     
     try:
-        with open("cracked-budget.json", "r") as data_file:
+        with open("spacebudget.json", "r") as data_file:
             data = json.load(data_file)
             print("\nFile found!\nLoading environment...")
             return data
         
     except FileNotFoundError:
-        print("\nA 'cracked-budget.json' file is needed for this program to work, and it appears that it's not in this directory. \n")
+        print("\nA 'spacebudget.json' file is needed for this program to work, and it appears that it's not in this directory. \n")
         filenotfound = input("Do you want to generate one? If you already have one, input 'n', and copy it to this program's direcrory: y/n: ").strip().lower()
 
         if filenotfound != "y":
@@ -86,7 +86,7 @@ def load_or_create():
             remaining_balance -= bucket_money_amt
             data["buckets"][bucket_name] = bucket_money_amt
 
-        with open("cracked-budget.json", "w") as data_file:
+        with open("spacebudget.json", "w") as data_file:
             json.dump(data, data_file, indent=4)
         print("\nBudget file generation successful! Loading environment...")
         return data
@@ -145,11 +145,11 @@ def tx_logger(data):
                     })
 
                     # save data.
-                    with open("cracked-budget.json", "w") as data_file:
+                    with open("spacebudget.json", "w") as data_file:
                         json.dump(data, data_file, indent=4)
                     print("Transaction added.\n")
 
-                elif tx_type == "transaction" or "tx":
+                elif tx_type in ("transaction", "tx"):
                     tx_type = "transactions"
 
                     tx_type = input("\nIs this an income or expense transaction: ").strip().lower()
@@ -190,22 +190,23 @@ def tx_logger(data):
                         print("Invalid input; must be an existing bucket.\n")
                         continue
 
-                    if tx_type == "income" or "in":
+                    if tx_type in ("income", "in"):
                         tx_type = "income"
 
                         # if the bucket doesnt exist create it, if it does add to it.
-                        if tx_bucket not in data["buckets"]:
-                            data["buckets"][tx_bucket] = 0
-                        data["buckets"][tx_bucket] += tx_amount
+                        if chosen_tx_bucket not in data["buckets"]:
+                            data["buckets"][chosen_tx_bucket] = 0
+                        data["buckets"][chosen_tx_bucket] += tx_amount
 
-                    elif tx_type == "expense" or "ex":
+                    elif tx_type in ("expense", "ex"):
+                        tx_type = "expense"
 
                         # if bucket doesnt exist ask for the bucket again with an error that it doesnt exist
-                        if tx_bucket not in data["buckets"]:
+                        if chosen_tx_bucket not in data["buckets"]:
                             print("Invalid input; Bucket not found.\n")
                             continue
                         
-                        if tx_amount > data["buckets"][tx_bucket]:
+                        if tx_amount > data["buckets"][chosen_tx_bucket]:
                             
                             # if expense is over the bucket amount then allow it but print warning saying that before and after (are you sure)
                             print(f"The amount you inputted (${format_money(tx_amount)}) is higher than what's in the bucket.\n")
@@ -214,10 +215,12 @@ def tx_logger(data):
                                 continue
                             
                             # then print "youve gone overboard by $x, create a new transaction from another bucket or update your income."
-                            print(f"\nYou've gone overboard by ${format_money(data['buckets'][tx_bucket]) - format_money(tx_amount) / -1}")
+                            print(f"\nYou've gone overboard by ${format_money(tx_amount - data['buckets'][chosen_tx_bucket])}")
                             print("please create a new transaction from another bucket by either")
                             print("1. subtracting from another bucket and adding here or 2. by updating your income and this bucket\n")
-                            data["buckets"][tx_bucket] -= tx_amount
+
+                        # subtract whether or not the expense overdrew the bucket
+                        data["buckets"][chosen_tx_bucket] -= tx_amount
                     
                     else: 
                         print("Invalid input.")
@@ -234,7 +237,7 @@ def tx_logger(data):
                     })
 
                     # save data.
-                    with open("cracked-budget.json", "w") as data_file:
+                    with open("spacebudget.json", "w") as data_file:
                         json.dump(data, data_file, indent=4)
                     print("Transaction added.\n")
                    
@@ -298,7 +301,7 @@ def tx_logger(data):
                                 })
 
                                 # save data
-                                with open("cracked-budget.json", "w") as data_file:
+                                with open("spacebudget.json", "w") as data_file:
                                     json.dump(data, data_file, indent=4)
                                 print("\nBucket added successfully.\n")
                             
@@ -333,7 +336,7 @@ def tx_logger(data):
                             })
                             
                             # save data.
-                            with open("cracked-budget.json", "w") as data_file:
+                            with open("spacebudget.json", "w") as data_file:
                                 json.dump(data, data_file, indent=4)
                             print("\nBucket renamed successfully.\n")
                                 
@@ -415,7 +418,7 @@ def tx_logger(data):
                                 })
 
                                 # update data.
-                                with open("cracked-budget.json", "w") as data_file:
+                                with open("spacebudget.json", "w") as data_file:
                                     json.dump(data, data_file, indent=4)
                                 print("\nBucket value updated successfully.")
                                 break
@@ -456,7 +459,7 @@ def tx_logger(data):
                                 del data["buckets"][chosen_execution_bucket]
                             
                                 # save data.
-                                with open("cracked-budget.json", "w") as data_file:
+                                with open("spacebudget.json", "w") as data_file:
                                     json.dump(data, data_file, indent=4)
                                     
                                 print("\nBucket deleted successfully.\n")
@@ -521,7 +524,7 @@ def tx_logger(data):
                 chosen_tx["timestamp"] = new_timestamp
 
                 # save data.
-                with open("cracked-budget.json", "w") as data_file:
+                with open("spacebudget.json", "w") as data_file:
                     json.dump(data, data_file, indent=4)
                 print("\nBucket renamed successfully.\n")
                     
