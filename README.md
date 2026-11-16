@@ -47,5 +47,7 @@ Every record carries a `YYYY-MM-DD` timestamp you can edit later. A negative tot
 python spacebudget.py   # creates or loads ./spacebudget.json
 ```
 
+**Codemap:** [CODEMAP.md](CODEMAP.md), the files, hub functions and call graph, generated from the code.
+
 ---
 *powered by logic, coffee, and many sleepless nights*
