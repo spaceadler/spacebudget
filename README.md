@@ -1,88 +1,51 @@
-# 💸 spacebudget CLI Tracker
+# spacebudget
 
+> A bucket-based income and expense tracker for the terminal: Python, standard library only, autosaved to JSON.
+
+![Language](https://img.shields.io/badge/Language-Python-blue)
+![Interface](https://img.shields.io/badge/Interface-CLI-lightgrey)
+![Storage](https://img.shields.io/badge/Storage-JSON-orange)
+
+## Overview
+
+My first end-to-end program. Money lives in named **buckets** (Rent, Groceries, Savings…). Every transaction moves money in or out of one, and every change is written straight to `spacebudget.json`.
+
+## Flow
+
+```mermaid
+flowchart TD
+    start([launch]) --> load{"spacebudget.json<br/>here?"}
+    load -->|"yes"| menu
+    load -->|"no"| setup["setup: total pool,<br/>bucket names + amounts"] --> menu
+    menu{main menu} --> add["1 · add transaction / log"]
+    menu --> view["2 · view history"]
+    menu --> manage["3 · manage buckets"]
+    menu --> ts["4 · edit timestamp"]
+    menu --> help["5 · help"]
+    menu --> quit(["6 · quit"])
+    add & manage & ts --> save[("autosave<br/>spacebudget.json")]
 ```
-                                                   /$$                       /$$                       /$$    
-                                                  | $$                      | $$                      | $$    
-  /$$$$$$$  /$$$$$$   /$$$$$$   /$$$$$$$  /$$$$$$ | $$$$$$$  /$$   /$$  /$$$$$$$  /$$$$$$   /$$$$$$  /$$$$$$  
- /$$_____/ /$$__  $$ |____  $$ /$$_____/ /$$__  $$| $$__  $$| $$  | $$ /$$__  $$ /$$__  $$ /$$__  $$|_  $$_/  
-|  $$$$$$ | $$  \ $$  /$$$$$$$| $$      | $$$$$$$$| $$  \ $$| $$  | $$| $$  | $$| $$  \ $$| $$$$$$$$  | $$    
- \____  $$| $$  | $$ /$$__  $$| $$      | $$_____/| $$  | $$| $$  | $$| $$  | $$| $$  | $$| $$_____/  | $$ /$$
- /$$$$$$$/| $$$$$$$/|  $$$$$$$|  $$$$$$$|  $$$$$$$| $$$$$$$/|  $$$$$$/|  $$$$$$$|  $$$$$$$|  $$$$$$$  |  $$$$/
-|_______/ | $$____/  \_______/ \_______/ \_______/|_______/  \______/  \_______/ \____  $$ \_______/   \___/  
-          | $$                                                                   /$$  \ $$                    
-          | $$                                                                  |  $$$$$$/                    
-          |__/                                                                   \______/                        
+
+## Records
+
+```mermaid
+flowchart LR
+    tx{type} --> inc["income<br/>+ to bucket"]
+    tx --> exp["expense<br/>− from bucket"]
+    tx --> log["log<br/>note only, no money"]
 ```
 
-spacebudget is a feature complete CLI application designed for tracking income and expenses with logs and labeled buckets. Built to be simple, functional, and fast. This serves as my first "end to end" programming project.
+| Bucket menu | |
+|---|---|
+| 1 · Create · 2 · Rename · 3 · Show balances | 4 · Move money · 5 · Delete · 6 · Back |
 
-## Features
+Every record carries a `YYYY-MM-DD` timestamp you can edit later. A negative total balance triggers a warning on the main menu.
 
-- Add, rename, delete financial buckets
-- Log income and expense transactions
-- Add logs (non-financial notes)
-- View current bucket balances
-- Move funds between buckets
-- View all transaction history
-- Modify transaction timestamps
-- Autosaves to `spacebudget.json`
-- Float support with smart formatting
+## Run
 
-## Setup
-
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/spaceadler/spacebudget.git
-   cd spacebudget
-   ```
-
-2. Run it:
-   ```bash
-   python spacebudget.py
-   ```
-
-3. Your data will be saved in a new folder called `spacebudget.json`.
-
-## How to Use
-
-Upon launch, you'll be asked if you'd like to load an existing file or create a new one.
-
-### Main Menu
-
-| Option | Description                      |
-|--------|----------------------------------|
-| 1      | Add transaction or log           |
-| 2      | View all transaction history     |
-| 3      | Manage buckets                   |
-| 4      | Edit a transaction timestamp     |
-| 5      | Help                             |
-| 6      | Quit the app                     |
-
-## Buckets
-
-Think of buckets like specific categories. Examples you can make include:
-
-- `Rent`
-- `Groceries`
-- `Savings`
-- `Emergency`
-
-You can:
-* Create buckets
-* Rename buckets
-* Delete them
-* Move money between buckets
-
-## Transactions
-
-Two main types:
-- `income`: Adds funds to a bucket
-- `expense`: Deducts funds from a bucket
-
-Also supports a `log` type, which adds non-financial entries with purpose + note.
-
-Each transaction has an editable timestamp with a `YYYY-MM-DD` format.
+```bash
+python spacebudget.py   # creates or loads ./spacebudget.json
+```
 
 ---
-
 *powered by logic, coffee, and many sleepless nights*
