@@ -2,7 +2,7 @@
 
 ← [README](README.md)
 
-> Generated from commit `055e105` by `scripts/codemap.py`. Regenerate it from the workspace root with `python3 scripts/codemap.py spacebudget`; don't edit it by hand.
+> Generated from commit `dfde456` by `scripts/codemap.py`. Regenerate it from the workspace root with `python3 scripts/codemap.py spacebudget`; don't edit it by hand.
 
 ## Files
 
