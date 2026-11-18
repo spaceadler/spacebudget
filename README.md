@@ -13,17 +13,12 @@ My first end-to-end program. Money lives in named **buckets** (Rent, Groceries, 
 ## Flow
 
 ```mermaid
-flowchart TD
+flowchart TB
     start([launch]) --> load{"spacebudget.json<br/>here?"}
     load -->|"yes"| menu
     load -->|"no"| setup["setup: total pool,<br/>bucket names + amounts"] --> menu
-    menu{main menu} --> add["1 · add transaction / log"]
-    menu --> view["2 · view history"]
-    menu --> manage["3 · manage buckets"]
-    menu --> ts["4 · edit timestamp"]
-    menu --> help["5 · help"]
-    menu --> quit(["6 · quit"])
-    add & manage & ts --> save[("autosave<br/>spacebudget.json")]
+    menu{main menu} --> opts["1 · add transaction / log<br/>2 · view history<br/>3 · manage buckets<br/>4 · edit timestamp<br/>5 · help · 6 · quit"]
+    opts -->|"1, 3, 4"| save[("autosave<br/>spacebudget.json")]
 ```
 
 ## Records
